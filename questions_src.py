@@ -1,0 +1,101 @@
+# Source of truth for the Waffle Family Christmas 2026 questions.
+# Each entry: (category, question, correct answer, [wrong answers], media or None, time or None)
+# Answers are shuffled with a fixed seed so the right answer isn't always in the same spot.
+import json, random
+
+W, X = "waffler", "christmas"
+yt = lambda i, s=0: {"type": "youtube", "id": i, "start": s}
+emoji = lambda e: {"type": "emoji", "text": e}
+photo = lambda f, alt: {"type": "image", "src": f"images/{f}", "alt": alt}
+
+QUIZZES = [
+ # 1 Very Easy
+ [
+  (W, "Who is Tim's partner?", "D'arcy", ["Josh", "Boy", "Samar"], None, None),
+  (X, "What colour is Santa's suit?", "Red", ["Green", "Blue", "Purple"], None, None),
+  (W, "What's our group chat called?", "Anytime Waffle", ["Waffle House", "Brunch Club", "Waffle On"], None, None),
+  (X, "🎬 Which Christmas song is this?", "Frosty the Snowman", ["Let It Snow", "Winter Wonderland", "Jingle Bells"], emoji("☃️ 🎩 ✨"), None),
+  (W, "Who is Lisa's partner?", "Boy", ["Josh", "Tim", "D'arcy"], None, None),
+  (X, "What usually goes on the very top of a Christmas tree?", "A star", ["A bauble", "A stocking", "A candy cane"], None, None),
+  (W, "Which two are just trivia teammates, NOT a couple?", "Josh & Harriet", ["Zanna & Samar", "Boy & Lisa", "Tim & D'arcy"], None, None),
+  (X, "📸 Who is this Christmas diva?", "Mariah Carey", ["Kylie Minogue", "Celine Dion", "Whitney Houston"], photo("q1-diva.jpg", "The queen of Christmas"), 25),
+  (W, "Which Waffler was born in Germany?", "Boy", ["Samar", "Josh", "Harriet"], None, None),
+  (X, "Who tries to steal Christmas from Whoville?", "The Grinch", ["Scrooge", "Krampus", "Jack Frost"], None, None),
+  (X, "🎵 Listen! What's this Christmas song called?", "Feliz Navidad", ["Jingle Bells", "Silent Night", "Let It Snow"], yt("N8NcQzMQN_U", 0), 25),
+  (W, "Cats or dogs? Every Waffler who answered picked…", "Dogs", ["Cats", "Both", "Neither"], None, None),
+ ],
+ # 2 Easy
+ [
+  (W, "What is Tim's drag name?", "Victoria Parks", ["Gayleen Lands", "Charlamaine Monroe", "The Lesbanese"], None, None),
+  (X, "What's the name of the snowman in Frozen?", "Olaf", ["Sven", "Kristoff", "Frosty"], None, None),
+  (W, "Whose drag name is Mike Hunt?", "Lisa", ["Boy", "Josh", "D'arcy"], None, None),
+  (X, "📸 Which Christmas movie is this from?", "Elf", ["The Santa Clause", "Jingle All the Way", "Fred Claus"], photo("q2-elf.jpg", "SANTA! I know him!"), 25),
+  (W, "What's Tim's favourite movie?", "Moulin Rouge", ["Mamma Mia", "The Greatest Showman", "Love Actually"], None, None),
+  (X, "In 'Jingle Bells', what kind of sleigh is it?", "A one-horse open sleigh", ["A two-horse closed sleigh", "A reindeer sleigh", "A golden sleigh"], None, None),
+  (W, "What does Boy want on his waffle?", "Bacon", ["Nutella", "Maple syrup", "Ice cream"], None, None),
+  (X, "📸 Who is this Christmas crooner?", "Michael Bublé", ["Harry Connick Jr.", "Josh Groban", "Bing Crosby"], photo("q2-crooner.jpg", "Every December, he thaws out"), 25),
+  (W, "What's the name of Samar's puppy?", "Buttons", ["Duke", "Bear", "Lola"], None, None),
+  (X, "What's the big Christmas Eve carols concert in Melbourne called?", "Carols by Candlelight", ["Carols in the Domain", "Christmas in the Park", "Carols on the Yarra"], None, None),
+  (X, "🎵 Listen! What's this Christmas song called?", "Jingle Bell Rock", ["Rockin' Around the Christmas Tree", "Run Rudolph Run", "Santa Claus Is Comin' to Town"], yt("ZnDmmiiFSUU", 0), 25),
+  (W, "What's Harriet's go-to drink?", "Ginger beer", ["Red wine", "CC and dry", "Mezcal Negroni"], None, None),
+ ],
+ # 3 Medium
+ [
+  (W, "What's Josh's karaoke song?", "Stacy's Mom", ["Tequila", "It's My Life", "Spellbound"], None, None),
+  (X, "In 'The Twelve Days of Christmas', how many lords are a-leaping?", "Ten", ["Eight", "Nine", "Eleven"], None, None),
+  (W, "Whose drag name is The Lesbanese?", "Samar", ["Zanna", "Harriet", "Lisa"], None, None),
+  (X, "📸 Who's under all that green fur?", "Jim Carrey", ["Steve Carell", "Will Ferrell", "Robin Williams"], photo("q3-grinch.jpg", "You're a mean one…"), 25),
+  (W, "Which Waffler's go-to drink is a 'Skinny Bitch' (vodka soda)?", "Josh", ["Lisa", "Zanna", "D'arcy"], None, None),
+  (X, "Which country sends London's Trafalgar Square a Christmas tree every year?", "Norway", ["Sweden", "Canada", "Germany"], None, None),
+  (W, "What is Lisa's hill to die on?", "Vesuvius", ["Kings Park", "Bluff Knoll", "Mount Kosciuszko"], None, None),
+  (X, "📸 Tim swears she's 'very super incredibly underrated'. Who is she?", "Delta Goodrem", ["Kylie Minogue", "Missy Higgins", "Natalie Imbruglia"], photo("q3-delta.jpg", "Tim's hill to die on"), 25),
+  (W, "Which celebrity would Samar leave the group for?", "Michelle Pfeiffer", ["Nicole Kidman", "Cate Blanchett", "Julia Roberts"], None, None),
+  (X, "In Elf, what does Buddy pour all over his spaghetti?", "Maple syrup", ["Chocolate sauce", "Custard", "Gravy"], None, None),
+  (X, "🎵 Listen! Who sings this Christmas hit?", "Elton John", ["Rod Stewart", "David Bowie", "Freddie Mercury"], yt("IbRtGMm96F8", 0), 25),
+  (W, "What waffle topping did Tim pick?", "Ginger Nut", ["Nutella", "Maple syrup", "Ice cream"], None, None),
+ ],
+ # 4 Hard
+ [
+  (W, "What is Lisa's middle name?", "Marie", ["Louise", "Jane", "Rose"], None, None),
+  (X, "Including Marley, how many ghosts visit Scrooge in A Christmas Carol?", "Four", ["Three", "Five", "Two"], None, None),
+  (W, "Josh's very first interaction with Zanna involved…", "Throwing eggs at people", ["A karaoke duet", "Sharing an Uber", "A Bunnings sausage sizzle"], None, None),
+  (X, "🎬 Which Christmas movie is this?", "The Polar Express", ["Arthur Christmas", "The Santa Clause", "Klaus"], emoji("🚂 🔔 ❄️ 🎫"), None),
+  (W, "Where was Tim born?", "Attadale", ["Fremantle", "Subiaco", "Mandurah"], None, None),
+  (X, "In Iceland, how many mischievous Yule Lads visit before Christmas?", "13", ["7", "9", "12"], None, None),
+  (W, "What's Samar's favourite dish?", "Mloukhiyeh", ["Kibbeh", "Tabbouleh", "Shish tawook"], None, None),
+  (X, "📸 Tim would leave the group for her. Who is she?", "Dawn French", ["Jennifer Saunders", "Miriam Margolyes", "Julie Walters"], photo("q4-dawn.jpg", "Tim's celebrity hall pass"), 25),
+  (W, "📸 Which two Wafflers are missing from this Christmas photo?", "Samar & D'arcy", ["Josh & Harriet", "Boy & Lisa", "Zanna & Tim"], photo("q4-group.jpg", "Waffle family Christmas card"), 30),
+  (X, "In which decade was 'All I Want for Christmas Is You' released?", "1990s", ["1980s", "2000s", "1970s"], None, None),
+  (X, "🎵 Listen! Who sings this Christmas classic?", "Slade", ["Wizzard", "T. Rex", "Sweet"], yt("PTslBTBl1X8", 0), 25),
+  (W, "Josh's hill to die on is…", "Incompetence is forgivable, no accountability isn't", ["Pineapple belongs on pizza", "Socks with sandals are fine", "Tabs beat spaces"], None, None),
+ ],
+ # 5 Extra Hard
+ [
+  (W, "What is Harriet's middle name?", "Lucie", ["Louise", "Lily", "Lauren"], None, None),
+  (X, "What does the 'X' in 'Xmas' come from?", "The Greek letter Chi", ["A kiss", "The Roman numeral ten", "A Victorian typo"], None, None),
+  (W, "What is D'arcy's middle name?", "James", ["John", "Michael", "Patrick"], None, None),
+  (X, "🎬 Which Christmas movie is this?", "National Lampoon's Christmas Vacation", ["The Family Stone", "Deck the Halls", "Four Christmases"], emoji("👨‍👩‍👧‍👦 🏠 💡💡💡 ⚡ 🐿️"), None),
+  (W, "Tim's dog day crew: Harriet, Duke, Lola, Bear and…", "Dafodil", ["Buttons", "Biscuit", "Max"], None, None),
+  (X, "Which Christmas song is often said to have been written for Thanksgiving?", "Jingle Bells", ["Silent Night", "White Christmas", "Deck the Halls"], None, None),
+  (W, "On his two form entries, Tim's favourite colour changed from green to…", "Purple", ["Pink", "Blue", "Gold"], None, None),
+  (X, "📸 Josh would leave the group for this man. Who is he?", "Richard Madden", ["Richard Armitage", "Tom Hughes", "Aidan Turner"], photo("q5-madden.jpg", "Josh's celebrity hall pass"), 25),
+  (W, "Which Waffler is a Leo?", "Lisa", ["Tim", "Zanna", "Josh"], None, None),
+  (X, "In Home Alone 2, which New York hotel does Kevin stay at?", "The Plaza", ["The Waldorf Astoria", "The Ritz-Carlton", "The Four Seasons"], None, None),
+  (X, "🎵 Listen! Who sings this Christmas song?", "The Waitresses", ["The Go-Go's", "Blondie", "The Pretenders"], yt("ZYE7UJSA7k0", 0), 25),
+  (W, "Where did Lisa first introduce herself to Tim?", "The Court", ["The Bird", "Connections", "Northbridge Brewing Co"], None, None),
+ ],
+]
+
+def build():
+    rng = random.Random(2026)
+    rows = []
+    for qn, quiz in enumerate(QUIZZES, 1):
+        assert len(quiz) == 12 and sum(c == W for c, *_ in quiz) == 6, qn
+        for pos, (cat, q, right, wrong, media, t) in enumerate(quiz, 1):
+            opts = [right] + wrong
+            rng.shuffle(opts)
+            rows.append({"quiz": qn, "pos": pos, "category": cat, "q": q, "a": opts, "c": opts.index(right), "media": media, "time": t})
+    return rows
+
+if __name__ == "__main__":
+    print(json.dumps(build(), ensure_ascii=False, indent=1))

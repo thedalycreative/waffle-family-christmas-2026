@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Waffle Family Christmas – TV</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="snow" id="snow"></div>
+
+<!-- HOME: Christmas video -->
+<section class="screen" id="home">
+  <div id="yt"></div>
+  <button class="btn ghost" id="soundBtn">🔊 Sound on</button>
+  <div class="home-title">🧇 Waffle Family Christmas 2026 🎄</div>
+  <div class="home-bar">
+    <button class="btn quizBtn" data-quiz="0" autofocus><span>🎄 Quiz One</span><small>(Very Easy)</small></button>
+    <button class="btn quizBtn" data-quiz="1"><span>⛄ Quiz Two</span><small>(Easy)</small></button>
+    <button class="btn quizBtn" data-quiz="2"><span>🎁 Quiz Three</span><small>(Medium)</small></button>
+    <button class="btn quizBtn" data-quiz="3"><span>🦌 Quiz Four</span><small>(Hard)</small></button>
+    <button class="btn quizBtn adults" data-quiz="4"><span>🍷 Quiz Five</span><small>(Extra Hard)</small></button>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section class="screen hidden" id="lobby">
+  <div class="lobby-grid">
+    <div class="qr" id="qr"></div>
+    <div>
+      <h1 class="lobby-title" id="lobbyTitle">Waffle Family Christmas!</h1>
+      <div class="join-url">Scan the code, or go to <b id="joinUrl"></b></div>
+      <div class="join-url">Game code: <span class="code" id="roomCode"></span></div>
+      <div class="players" id="lobbyPlayers"></div>
+    </div>
+  </div>
+  <div class="host-bar">
+    <button class="btn ghost" id="backHome">🎬 Back to video</button>
+    <button class="btn green" id="beginBtn">Let's go! ▶</button>
+  </div>
+</section>
+
+<!-- QUESTION / REVEAL -->
+<section class="screen hidden" id="question">
+  <div class="q-head"><span id="qNum"></span><span id="qCode"></span></div>
+  <div class="q-text" id="qText"></div>
+  <div class="media hidden" id="media">
+    <div id="mediaYt"></div>
+    <img id="mediaImg" alt="" hidden />
+    <div id="mediaEmoji" hidden></div>
+    <div class="eq"><span style="animation-delay:-0.00s"></span><span style="animation-delay:-0.13s"></span><span style="animation-delay:-0.26s"></span><span style="animation-delay:-0.39s"></span><span style="animation-delay:-0.52s"></span><span style="animation-delay:-0.65s"></span><span style="animation-delay:-0.78s"></span><span style="animation-delay:-0.91s"></span><span style="animation-delay:-1.04s"></span></div>
+    <div class="listen">🎧 Listen…</div>
+  </div>
+  <div class="timer" id="timer">20</div>
+  <div class="answers" id="answers"></div>
+  <div class="answered" id="answered"></div>
+  <div class="host-bar">
+    <button class="btn ghost" id="skipBtn">Skip timer ⏭</button>
+    <button class="btn green hidden" id="toScores">Scores ▶</button>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="screen hidden" id="scores">
+  <h1 class="big-title" id="scoresTitle">That question</h1>
+  <div class="board" id="board"></div>
+  <div class="host-bar">
+    <button class="btn green" id="nextBtn">Next question ▶</button>
+  </div>
+</section>
+
+<!-- PODIUM: overall leaderboard every 5 questions + final -->
+<section class="screen hidden" id="podium">
+  <h1 class="big-title" id="podTitle"></h1>
+  <div class="podium" id="pod"></div>
+  <div class="rest" id="rest"></div>
+  <div class="host-bar">
+    <button class="btn green" id="podNext">Next question ▶</button>
+  </div>
+</section>
+
+<div class="status" id="status">Connecting…</div>
+<div class="autobar hidden" id="autobar"><div></div></div>
+<button class="btn ghost hidden" id="musicBtn">🎵 Music on</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="config.js"></script>
+<script src="snow.js"></script>
+<script>
+(() => {
+  const CFG = window.QUIZ_CONFIG, LIMIT = CFG.timeLimit || 20;
+  let Q = [], quizNo = 1;
+  const QUIZ_NAMES = CFG.quizNames;
+  const quizName = () => QUIZ_NAMES[quizNo - 1];
+  const AVATARS = window.AVATARS.map((a) => a.e), COLOURS = window.COLOURS.map((c) => c.c);
+  const SHAPES = ["▲", "◆", "●", "■"];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const boom = (opts) => { if (window.confetti) confetti({ disableForReducedMotion: true, zIndex: 50, ...opts }); };
+
+  // ---------- YouTube background ----------
+  let yt = null;
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player("yt", {
+      videoId: CFG.youtubeId,
+      playerVars: { autoplay: 1, mute: 1, loop: 1, playlist: CFG.youtubeId, controls: 0, rel: 0, modestbranding: 1, playsinline: 1 },
+      events: { onReady: (e) => { e.target.mute(); e.target.playVideo(); } },
+    });
+  };
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  let soundOn = false;
+  $("soundBtn").onclick = () => {
+    if (!yt) return;
+    soundOn = !soundOn;
+    if (soundOn) { yt.unMute(); yt.setVolume(80); yt.playVideo(); } else { yt.mute(); }
+    $("soundBtn").textContent = soundOn ? "🔇 Mute" : "🔊 Sound on";
+  };
+
+  // ---------- Background music (public-domain carols, see CREDITS.md) ----------
+  const bg = new Audio();
+  bg.volume = 0;
+  let bgIdx = 0, musicOn = true, musicLevel = "off", fadeT = null;
+  bg.addEventListener("ended", () => { bgIdx = (bgIdx + 1) % CFG.music.length; bg.src = CFG.music[bgIdx]; bg.play().catch(() => {}); });
+  function fadeTo(v, then) {
+    clearInterval(fadeT);
+    fadeT = setInterval(() => {
+      const d = v - bg.volume;
+      if (Math.abs(d) < .02) { bg.volume = v; clearInterval(fadeT); if (then) then(); }
+      else bg.volume = Math.min(1, Math.max(0, bg.volume + d * .25));
+    }, 60);
+  }
+  function music(level) {   // "loud" | "soft" | "off"
+    musicLevel = level;
+    const vol = { loud: CFG.musicVolume, soft: CFG.musicVolume * .3, off: 0 }[level];
+    if (!musicOn || !vol) return fadeTo(0, () => bg.pause());
+    if (!bg.src) bg.src = CFG.music[bgIdx];
+    bg.play().catch(() => {});
+    fadeTo(vol);
+  }
+  $("musicBtn").onclick = () => {
+    musicOn = !musicOn;
+    $("musicBtn").textContent = musicOn ? "🎵 Music on" : "🔇 Music off";
+    music(musicLevel);
+  };
+
+  // ---------- Audio / video questions ----------
+  let clip = null, clipYt = null;
+  function startMedia(m) {
+    stopMedia();
+    const box = $("media");
+    box.classList.remove("hidden", "revealed", "audio", "picture", "emoji");
+    $("mediaImg").hidden = true; $("mediaImg").removeAttribute("src"); $("mediaEmoji").hidden = true;
+    $("question").classList.add("has-media");
+    if (m.type === "audio") {
+      box.classList.add("audio");
+      clip = new Audio(m.src);
+      clip.currentTime = m.start || 0;
+      clip.play().catch(() => {});
+    } else if (m.type === "image") {
+      box.classList.add("picture");
+      const img = $("mediaImg");
+      img.onerror = () => { img.hidden = true; $("mediaEmoji").hidden = false; $("mediaEmoji").textContent = "📷 " + (m.alt || "Photo"); };
+      img.src = m.src; img.alt = m.alt || ""; img.hidden = false;
+    } else if (m.type === "emoji") {
+      box.classList.add("emoji");
+      $("mediaEmoji").textContent = m.text; $("mediaEmoji").hidden = false;
+    } else if (m.type === "youtube" && window.YT && YT.Player) {
+      $("mediaYt").innerHTML = '<div id="mediaYtInner"></div>';
+      clipYt = new YT.Player("mediaYtInner", {
+        videoId: m.id,
+        playerVars: { autoplay: 1, start: m.start || 0, controls: 0, rel: 0, modestbranding: 1, playsinline: 1, disablekb: 1 },
+        events: { onReady: (e) => { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); } },
+      });
+    }
+  }
+  function stopMedia() {
+    if (clip) { clip.pause(); clip = null; }
+    if (clipYt) { try { clipYt.destroy(); } catch {} clipYt = null; }
+    $("mediaYt").innerHTML = "";
+    $("mediaImg").hidden = true; $("mediaEmoji").hidden = true;
+    $("media").classList.add("hidden");
+    $("question").classList.remove("has-media");
+  }
+
+  // ---------- Auto-advance ----------
+  let autoT = null, cdT = null;
+  function clearAuto() {
+    clearTimeout(autoT); clearInterval(cdT); autoT = cdT = null;
+    $("autobar").classList.add("hidden");
+  }
+  // Run fn after `sec` seconds, with a shrinking bar at the top. `btn` + `label` show a countdown.
+  function auto(sec, fn, btn, label) {
+    clearAuto();
+    const bar = $("autobar"), fill = bar.firstElementChild;
+    bar.classList.remove("hidden");
+    fill.style.transition = "none"; fill.style.width = "100%"; void fill.offsetWidth;
+    fill.style.transition = `width ${sec}s linear`; fill.style.width = "0%";
+    const ends = Date.now() + sec * 1000;
+    if (btn) {
+      const upd = () => { btn.textContent = `${label} (${Math.max(0, Math.ceil((ends - Date.now()) / 1000))})`; };
+      upd(); cdT = setInterval(upd, 250);
+    }
+    autoT = setTimeout(() => { clearAuto(); fn(); }, sec * 1000);
+  }
+
+  // ---------- Questions from Supabase (quiz_questions), with a bundled backup ----------
+  let QUIZZES = null;
+  const toQuizzes = (rows) => {
+    const out = CFG.quizNames.map(() => []);
+    rows.sort((a, b) => a.quiz - b.quiz || a.pos - b.pos).forEach((r) => {
+      if (out[r.quiz - 1]) out[r.quiz - 1].push({ q: r.q, a: r.answers, c: r.correct, media: r.media || undefined, time: r.time_limit || undefined });
+    });
+    return out;
+  };
+  async function loadQuestions() {
+    try {
+      const url = `${CFG.supabaseUrl}/rest/v1/quiz_questions?game=eq.${encodeURIComponent(CFG.gameId)}&select=quiz,pos,q,answers,correct,media,time_limit`;
+      const res = await fetch(url, { headers: { apikey: CFG.supabaseKey } });
+      if (!res.ok) throw new Error(res.status);
+      const rows = await res.json();
+      if (!rows.length) throw new Error("no rows");
+      QUIZZES = toQuizzes(rows);
+    } catch (e) {
+      console.warn("Supabase questions unavailable, using backup file", e);
+      const rows = await (await fetch("questions-backup.json")).json();
+      QUIZZES = toQuizzes(rows);
+    }
+  }
+  const questionsReady = loadQuestions();
+
+  // ---------- Game state ----------
+  const room = Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)]).join("");
+  const joinUrl = `${location.origin}${location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/")}play.html?room=${room}`;
+  const players = {};   // id -> {name, score, prev, avatar, colour}
+  let answers = {};     // id -> {choice, points}
+  let phase = "home", qi = -1, endsAt = 0, tick = null, limit = LIMIT;
+  const seenChips = new Set();
+
+  const client = supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+  const channel = client.channel(CFG.channelPrefix + room, { config: { broadcast: { self: false } } });
+
+  channel
+    .on("broadcast", { event: "join" }, ({ payload }) => {
+      const { id } = payload;
+      const name = String(payload.name || "").trim().slice(0, 20);
+      if (!id || !name) return;
+      const avatar = AVATARS.includes(payload.avatar) ? payload.avatar : AVATARS[0];
+      const colour = payload.colour;
+      const clash = Object.entries(players).some(([pid, p]) => pid !== id && p.colour === colour);
+      if (!COLOURS.includes(colour) || clash) {
+        channel.send({ type: "broadcast", event: "reject", payload: { id, reason: "Someone just grabbed that colour – pick another!" } });
+        return send();
+      }
+      const old = players[id];
+      players[id] = { name, avatar, colour, score: old ? old.score : 0, prev: old ? old.prev : 0 };
+      if (phase === "lobby") renderLobby();
+      send();
+    })
+    .on("broadcast", { event: "hello" }, () => send())
+    .on("broadcast", { event: "answer" }, ({ payload }) => {
+      if (phase !== "question" || payload.q !== qi || !players[payload.id] || answers[payload.id]) return;
+      if (!Number.isInteger(payload.choice) || payload.choice < 0 || payload.choice >= Q[qi].a.length) return;
+      const left = Math.max(0, endsAt - Date.now());
+      const correct = payload.choice === Q[qi].c;
+      answers[payload.id] = { choice: payload.choice, points: correct ? Math.round(500 + 500 * (left / (limit * 1000))) : 0 };
+      const p = players[payload.id];
+      $("answered").insertAdjacentHTML("beforeend", `<span class="av" title="${esc(p.name)}">${p.avatar}</span>`);
+      send();
+      if (Object.keys(answers).length >= Object.keys(players).length) reveal();
+    })
+    .subscribe((s) => { $("status").textContent = s === "SUBSCRIBED" ? `Live · room ${room}` : `Connection: ${s}`; });
+
+  function board() {
+    return Object.entries(players)
+      .map(([id, p]) => ({ id, name: p.name, score: p.score, prev: p.prev, avatar: p.avatar, colour: p.colour }))
+      .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  }
+
+  // Everything a phone needs, sent on every change plus a heartbeat.
+  function send() {
+    const msg = { phase, quiz: quizNo, q: qi, total: Q.length, players: board(), answeredIds: Object.keys(answers) };
+    if (phase === "question" || phase === "reveal") {
+      msg.question = Q[qi].q;
+      msg.answers = Q[qi].a;
+      msg.remainingMs = Math.max(0, endsAt - Date.now());
+    }
+    if (phase === "reveal") {
+      msg.correct = Q[qi].c;
+      msg.results = Object.fromEntries(Object.entries(answers).map(([id, a]) => [id, a.points]));
+    }
+    channel.send({ type: "broadcast", event: "state", payload: msg });
+  }
+  setInterval(() => { if (phase !== "home") send(); }, 3000);
+
+  function show(id) {
+    ["home", "lobby", "question", "scores", "podium"].forEach((s) => $(s).classList.toggle("hidden", s !== id));
+  }
+  const chip = (p, isNew, delay = 0) => `<span class="chip${isNew ? " new" : ""}" style="--pc:${p.colour};animation-delay:${delay}s"><span class="av">${p.avatar}</span>${esc(p.name)}</span>`;
+
+  // ---------- Lobby ----------
+  function renderLobby() {
+    const list = Object.entries(players);
+    $("lobbyPlayers").innerHTML = list.length
+      ? list.map(([id, p]) => { const n = !seenChips.has(id); seenChips.add(id); return chip(p, n); }).join("")
+      : `<span class="chip waiting">Waiting for players…</span>`;
+    if (list.length) boom({ particleCount: 40, spread: 70, origin: { x: .7, y: .6 } });
+  }
+  function openLobby() {
+    phase = "lobby"; show("lobby");
+    if (yt && yt.pauseVideo) yt.pauseVideo();
+    $("musicBtn").classList.remove("hidden");
+    music("loud");
+    const qr = qrcode(0, "M"); qr.addData(joinUrl); qr.make();
+    $("qr").innerHTML = qr.createImgTag(8, 8);
+    $("joinUrl").textContent = joinUrl.replace(/^https?:\/\//, "").replace(/\?.*/, "");
+    $("roomCode").textContent = room;
+    seenChips.clear(); renderLobby(); send();
+    $("beginBtn").focus();
+  }
+  document.querySelectorAll(".quizBtn").forEach((b) => b.onclick = async () => {
+    await questionsReady;
+    quizNo = +b.dataset.quiz + 1;
+    Q = QUIZZES[quizNo - 1];
+    $("lobbyTitle").textContent = quizName();
+    openLobby();
+  });
+  $("backHome").onclick = () => location.reload();
+  $("beginBtn").onclick = () => nextQuestion();
+
+  // ---------- Questions ----------
+  const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+
+  function nextQuestion() {
+    if (!["lobby", "scores", "podium"].includes(phase)) return;
+    clearAuto();
+    qi++;
+    if (qi >= Q.length) return finish();
+    answers = {}; phase = "question"; show("question");
+    const item = Q[qi];
+    $("qNum").textContent = `${quizName()} · Question ${qi + 1} of ${Q.length}`;
+    $("qCode").textContent = `Join: ${room}`;
+    $("qText").textContent = item.q;
+    restart($("qText"), "enter");
+    $("answers").innerHTML = item.a.map((t, i) =>
+      `<div class="ans c${i} enter" data-i="${i}" style="animation-delay:${.35 + i * .15}s"><span class="shape">${SHAPES[i]}</span><span>${esc(t)}</span><span class="who"></span></div>`).join("");
+    $("answered").innerHTML = "";
+    const sound = item.media && (item.media.type === "youtube" || item.media.type === "audio");
+    if (item.media) startMedia(item.media); else stopMedia();
+    music(sound ? "off" : "soft");
+    limit = item.time || LIMIT;
+    const timer = $("timer");
+    timer.classList.remove("hidden", "panic"); restart(timer, "timer");
+    $("skipBtn").classList.remove("hidden");
+    $("toScores").classList.add("hidden");
+    endsAt = Date.now() + limit * 1000;
+    clearInterval(tick);
+    tick = setInterval(() => {
+      const left = Math.ceil((endsAt - Date.now()) / 1000);
+      timer.textContent = Math.max(0, left);
+      timer.classList.toggle("panic", left <= 5 && left > 0);
+      if (left <= 0) reveal();
+    }, 200);
+    send();
+    $("skipBtn").focus();
+  }
+
+  function reveal() {
+    if (phase !== "question") return;
+    clearInterval(tick);
+    phase = "reveal";
+    const item = Q[qi];
+    Object.values(players).forEach((p) => { p.prev = p.score; });
+    Object.entries(answers).forEach(([id, a]) => { players[id].score += a.points; });
+    document.querySelectorAll("#answers .ans").forEach((el) => {
+      const i = +el.dataset.i;
+      el.classList.remove("enter");
+      el.style.animationDelay = "0s";
+      el.classList.add(i === item.c ? "right" : "dim");
+      el.querySelector(".who").innerHTML = Object.entries(answers)
+        .filter(([, a]) => a.choice === i)
+        .map(([id], k) => `<span style="animation-delay:${.4 + k * .12}s">${players[id].avatar}</span>`).join("");
+    });
+    const right = document.querySelector("#answers .ans.right").getBoundingClientRect();
+    const origin = { x: (right.left + right.width / 2) / innerWidth, y: (right.top + right.height / 2) / innerHeight };
+    boom({ particleCount: 160, spread: 100, startVelocity: 45, origin });
+    setTimeout(() => boom({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0, y: .9 } }), 250);
+    setTimeout(() => boom({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1, y: .9 } }), 450);
+    $("timer").classList.add("hidden");
+    $("skipBtn").classList.add("hidden");
+    const isLast = qi + 1 >= Q.length, isPodium = (qi + 1) % CFG.podiumEvery === 0;
+    $("toScores").textContent = isLast ? "Final results 🏆" : isPodium ? "Podium 🏆" : "Scores ▶";
+    $("toScores").classList.remove("hidden");
+    $("toScores").focus();
+    const sound = item.media && (item.media.type === "youtube" || item.media.type === "audio");
+    if (item.media) $("media").classList.add("revealed");
+    if (!sound) music("loud");
+    auto(CFG.autoRevealSeconds, () => $("toScores").onclick());
+    send();
+  }
+  $("skipBtn").onclick = reveal;
+
+  // Animate a number counting up.
+  function countUp(el, from, to, ms = 1200) {
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  $("toScores").onclick = () => {
+    if (phase !== "reveal") return;
+    clearAuto(); stopMedia(); music("loud");
+    if (qi + 1 >= Q.length) return finish();
+    if ((qi + 1) % CFG.podiumEvery === 0) return showPodium(`🏆 ${quizName()} · after ${qi + 1} questions 🏆`, false);
+    phase = "scores"; show("scores");
+    // Points for THIS question (everyone), biggest first. The overall leaderboard shows on the podium every 5 questions.
+    const b = board().map((p) => ({ ...p, got: p.score - p.prev })).sort((x, y) => y.got - x.got || y.score - x.score);
+    const nRight = b.filter((p) => p.got > 0).length;
+    $("scoresTitle").textContent = `Question ${qi + 1}: ${nRight} of ${b.length} got it`;
+    $("board").innerHTML = b.map((p, i) =>
+      `<div class="row${p.got ? "" : " zero"}" style="--pc:${p.colour};animation-delay:${i * .1}s"><span>${p.got ? (["🥇", "🥈", "🥉"][i] || i + 1 + ".") : "❌"}</span><span class="av">${p.avatar}</span><span>${esc(p.name)}</span><span class="sc" data-from="0" data-to="${p.got}">0</span><span class="tot">${p.score} total</span></div>`).join("");
+    document.querySelectorAll("#board .sc").forEach((el, i) => setTimeout(() => countUp(el, +el.dataset.from, +el.dataset.to), 500 + i * 120));
+    if (b[0]) setTimeout(() => boom({ particleCount: 60, spread: 120, origin: { x: .5, y: .3 } }), 700);
+    $("nextBtn").focus();
+    auto(CFG.autoScoresSeconds, nextQuestion);
+    send();
+  };
+  $("nextBtn").onclick = () => nextQuestion();
+
+  // ---------- Podium ----------
+  function showPodium(title, final) {
+    phase = final ? "final" : "podium"; show("podium");
+    $("podTitle").textContent = title;
+    const b = board();
+    const order = [[1, "second", "20vh", 1.0], [0, "first", "28vh", 1.8], [2, "third", "13vh", .4]];
+    $("pod").innerHTML = order.filter(([i]) => b[i]).map(([i, cls, h, d]) => {
+      const p = b[i];
+      return `<div class="step ${cls}">
+        <div class="av" style="animation-delay:${d + .6}s,${d + 1.5}s">${p.avatar}</div>
+        <div class="nm" style="animation-delay:${d + 1}s">${esc(p.name)}</div>
+        <div class="pt" style="animation-delay:${d + 1.1}s">${p.score} pts</div>
+        <div class="block" style="--h:${h};--pc:${p.colour};animation-delay:${d}s">${i + 1}</div>
+      </div>`;
+    }).join("");
+    $("rest").innerHTML = b.slice(3).map((p, k) => chip(p, true, 2.6 + k * .1)).join("");
+    // Confetti party once the winner lands.
+    setTimeout(() => {
+      boom({ particleCount: 250, spread: 160, startVelocity: 55, origin: { x: .5, y: .45 } });
+      const end = Date.now() + (final ? 6000 : 2500);
+      (function rain() {
+        boom({ particleCount: 6, angle: 60, spread: 55, origin: { x: 0, y: .7 } });
+        boom({ particleCount: 6, angle: 120, spread: 55, origin: { x: 1, y: .7 } });
+        if (Date.now() < end) requestAnimationFrame(rain);
+      })();
+    }, 2700);
+    const btn = $("podNext");
+    btn.textContent = final ? "🎬 Back to quiz menu" : "Skip ⏭";
+    btn.onclick = final ? () => location.reload() : () => nextQuestion();
+    btn.focus();
+    if (!final) auto(CFG.autoPodiumSeconds, nextQuestion, btn, "Skip ⏭");
+    send();
+  }
+
+  function finish() {
+    clearInterval(tick); clearAuto(); stopMedia(); music("loud");
+    showPodium(`🎄 ${quizName()} winners! 🎄`, true);
+  }
+})();
+</script>
+</body>
+</html>

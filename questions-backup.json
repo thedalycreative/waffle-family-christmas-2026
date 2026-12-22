@@ -1,0 +1,903 @@
+[
+ {
+  "quiz": 1,
+  "pos": 1,
+  "q": "Who is Tim's partner?",
+  "answers": [
+   "Boy",
+   "Samar",
+   "Josh",
+   "D'arcy"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 1,
+  "pos": 2,
+  "q": "What colour is Santa's suit?",
+  "answers": [
+   "Red",
+   "Purple",
+   "Blue",
+   "Green"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 1,
+  "pos": 3,
+  "q": "What's our group chat called?",
+  "answers": [
+   "Anytime Waffle",
+   "Waffle House",
+   "Brunch Club",
+   "Waffle On"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 1,
+  "pos": 4,
+  "q": "🎬 Which Christmas song is this?",
+  "answers": [
+   "Jingle Bells",
+   "Winter Wonderland",
+   "Frosty the Snowman",
+   "Let It Snow"
+  ],
+  "correct": 2,
+  "media": {
+   "type": "emoji",
+   "text": "☃️ 🎩 ✨"
+  },
+  "time_limit": null
+ },
+ {
+  "quiz": 1,
+  "pos": 5,
+  "q": "Who is Lisa's partner?",
+  "answers": [
+   "Tim",
+   "D'arcy",
+   "Josh",
+   "Boy"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 1,
+  "pos": 6,
+  "q": "What usually goes on the very top of a Christmas tree?",
+  "answers": [
+   "A stocking",
+   "A bauble",
+   "A star",
+   "A candy cane"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 1,
+  "pos": 7,
+  "q": "Which two are just trivia teammates, NOT a couple?",
+  "answers": [
+   "Tim & D'arcy",
+   "Zanna & Samar",
+   "Josh & Harriet",
+   "Boy & Lisa"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 1,
+  "pos": 8,
+  "q": "📸 Who is this Christmas diva?",
+  "answers": [
+   "Mariah Carey",
+   "Whitney Houston",
+   "Kylie Minogue",
+   "Celine Dion"
+  ],
+  "correct": 0,
+  "media": {
+   "type": "image",
+   "src": "images/q1-diva.jpg",
+   "alt": "The queen of Christmas"
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 1,
+  "pos": 9,
+  "q": "Which Waffler was born in Germany?",
+  "answers": [
+   "Samar",
+   "Boy",
+   "Josh",
+   "Harriet"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 1,
+  "pos": 10,
+  "q": "Who tries to steal Christmas from Whoville?",
+  "answers": [
+   "Jack Frost",
+   "Scrooge",
+   "The Grinch",
+   "Krampus"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 1,
+  "pos": 11,
+  "q": "🎵 Listen! What's this Christmas song called?",
+  "answers": [
+   "Let It Snow",
+   "Feliz Navidad",
+   "Jingle Bells",
+   "Silent Night"
+  ],
+  "correct": 1,
+  "media": {
+   "type": "youtube",
+   "id": "N8NcQzMQN_U",
+   "start": 0
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 1,
+  "pos": 12,
+  "q": "Cats or dogs? Every Waffler who answered picked…",
+  "answers": [
+   "Neither",
+   "Cats",
+   "Dogs",
+   "Both"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 2,
+  "pos": 1,
+  "q": "What is Tim's drag name?",
+  "answers": [
+   "Victoria Parks",
+   "The Lesbanese",
+   "Gayleen Lands",
+   "Charlamaine Monroe"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 2,
+  "pos": 2,
+  "q": "What's the name of the snowman in Frozen?",
+  "answers": [
+   "Frosty",
+   "Kristoff",
+   "Sven",
+   "Olaf"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 2,
+  "pos": 3,
+  "q": "Whose drag name is Mike Hunt?",
+  "answers": [
+   "D'arcy",
+   "Josh",
+   "Boy",
+   "Lisa"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 2,
+  "pos": 4,
+  "q": "📸 Which Christmas movie is this from?",
+  "answers": [
+   "Elf",
+   "The Santa Clause",
+   "Jingle All the Way",
+   "Fred Claus"
+  ],
+  "correct": 0,
+  "media": {
+   "type": "image",
+   "src": "images/q2-elf.jpg",
+   "alt": "SANTA! I know him!"
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 2,
+  "pos": 5,
+  "q": "What's Tim's favourite movie?",
+  "answers": [
+   "Moulin Rouge",
+   "Mamma Mia",
+   "The Greatest Showman",
+   "Love Actually"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 2,
+  "pos": 6,
+  "q": "In 'Jingle Bells', what kind of sleigh is it?",
+  "answers": [
+   "A two-horse closed sleigh",
+   "A golden sleigh",
+   "A reindeer sleigh",
+   "A one-horse open sleigh"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 2,
+  "pos": 7,
+  "q": "What does Boy want on his waffle?",
+  "answers": [
+   "Ice cream",
+   "Maple syrup",
+   "Bacon",
+   "Nutella"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 2,
+  "pos": 8,
+  "q": "📸 Who is this Christmas crooner?",
+  "answers": [
+   "Josh Groban",
+   "Michael Bublé",
+   "Harry Connick Jr.",
+   "Bing Crosby"
+  ],
+  "correct": 1,
+  "media": {
+   "type": "image",
+   "src": "images/q2-crooner.jpg",
+   "alt": "Every December, he thaws out"
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 2,
+  "pos": 9,
+  "q": "What's the name of Samar's puppy?",
+  "answers": [
+   "Duke",
+   "Bear",
+   "Buttons",
+   "Lola"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 2,
+  "pos": 10,
+  "q": "What's the big Christmas Eve carols concert in Melbourne called?",
+  "answers": [
+   "Carols by Candlelight",
+   "Carols in the Domain",
+   "Christmas in the Park",
+   "Carols on the Yarra"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 2,
+  "pos": 11,
+  "q": "🎵 Listen! What's this Christmas song called?",
+  "answers": [
+   "Jingle Bell Rock",
+   "Rockin' Around the Christmas Tree",
+   "Santa Claus Is Comin' to Town",
+   "Run Rudolph Run"
+  ],
+  "correct": 0,
+  "media": {
+   "type": "youtube",
+   "id": "ZnDmmiiFSUU",
+   "start": 0
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 2,
+  "pos": 12,
+  "q": "What's Harriet's go-to drink?",
+  "answers": [
+   "Ginger beer",
+   "Red wine",
+   "Mezcal Negroni",
+   "CC and dry"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 3,
+  "pos": 1,
+  "q": "What's Josh's karaoke song?",
+  "answers": [
+   "It's My Life",
+   "Stacy's Mom",
+   "Tequila",
+   "Spellbound"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 3,
+  "pos": 2,
+  "q": "In 'The Twelve Days of Christmas', how many lords are a-leaping?",
+  "answers": [
+   "Eleven",
+   "Ten",
+   "Eight",
+   "Nine"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 3,
+  "pos": 3,
+  "q": "Whose drag name is The Lesbanese?",
+  "answers": [
+   "Harriet",
+   "Zanna",
+   "Lisa",
+   "Samar"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 3,
+  "pos": 4,
+  "q": "📸 Who's under all that green fur?",
+  "answers": [
+   "Will Ferrell",
+   "Jim Carrey",
+   "Steve Carell",
+   "Robin Williams"
+  ],
+  "correct": 1,
+  "media": {
+   "type": "image",
+   "src": "images/q3-grinch.jpg",
+   "alt": "You're a mean one…"
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 3,
+  "pos": 5,
+  "q": "Which Waffler's go-to drink is a 'Skinny Bitch' (vodka soda)?",
+  "answers": [
+   "Josh",
+   "Lisa",
+   "D'arcy",
+   "Zanna"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 3,
+  "pos": 6,
+  "q": "Which country sends London's Trafalgar Square a Christmas tree every year?",
+  "answers": [
+   "Norway",
+   "Sweden",
+   "Canada",
+   "Germany"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 3,
+  "pos": 7,
+  "q": "What is Lisa's hill to die on?",
+  "answers": [
+   "Kings Park",
+   "Vesuvius",
+   "Bluff Knoll",
+   "Mount Kosciuszko"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 3,
+  "pos": 8,
+  "q": "📸 Tim swears she's 'very super incredibly underrated'. Who is she?",
+  "answers": [
+   "Delta Goodrem",
+   "Natalie Imbruglia",
+   "Kylie Minogue",
+   "Missy Higgins"
+  ],
+  "correct": 0,
+  "media": {
+   "type": "image",
+   "src": "images/q3-delta.jpg",
+   "alt": "Tim's hill to die on"
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 3,
+  "pos": 9,
+  "q": "Which celebrity would Samar leave the group for?",
+  "answers": [
+   "Julia Roberts",
+   "Cate Blanchett",
+   "Nicole Kidman",
+   "Michelle Pfeiffer"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 3,
+  "pos": 10,
+  "q": "In Elf, what does Buddy pour all over his spaghetti?",
+  "answers": [
+   "Custard",
+   "Chocolate sauce",
+   "Maple syrup",
+   "Gravy"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 3,
+  "pos": 11,
+  "q": "🎵 Listen! Who sings this Christmas hit?",
+  "answers": [
+   "David Bowie",
+   "Rod Stewart",
+   "Elton John",
+   "Freddie Mercury"
+  ],
+  "correct": 2,
+  "media": {
+   "type": "youtube",
+   "id": "IbRtGMm96F8",
+   "start": 0
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 3,
+  "pos": 12,
+  "q": "What waffle topping did Tim pick?",
+  "answers": [
+   "Maple syrup",
+   "Ginger Nut",
+   "Nutella",
+   "Ice cream"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 4,
+  "pos": 1,
+  "q": "What is Lisa's middle name?",
+  "answers": [
+   "Marie",
+   "Rose",
+   "Jane",
+   "Louise"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 4,
+  "pos": 2,
+  "q": "Including Marley, how many ghosts visit Scrooge in A Christmas Carol?",
+  "answers": [
+   "Five",
+   "Four",
+   "Two",
+   "Three"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 4,
+  "pos": 3,
+  "q": "Josh's very first interaction with Zanna involved…",
+  "answers": [
+   "Sharing an Uber",
+   "A karaoke duet",
+   "A Bunnings sausage sizzle",
+   "Throwing eggs at people"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 4,
+  "pos": 4,
+  "q": "🎬 Which Christmas movie is this?",
+  "answers": [
+   "Arthur Christmas",
+   "Klaus",
+   "The Santa Clause",
+   "The Polar Express"
+  ],
+  "correct": 3,
+  "media": {
+   "type": "emoji",
+   "text": "🚂 🔔 ❄️ 🎫"
+  },
+  "time_limit": null
+ },
+ {
+  "quiz": 4,
+  "pos": 5,
+  "q": "Where was Tim born?",
+  "answers": [
+   "Mandurah",
+   "Subiaco",
+   "Attadale",
+   "Fremantle"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 4,
+  "pos": 6,
+  "q": "In Iceland, how many mischievous Yule Lads visit before Christmas?",
+  "answers": [
+   "13",
+   "7",
+   "12",
+   "9"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 4,
+  "pos": 7,
+  "q": "What's Samar's favourite dish?",
+  "answers": [
+   "Tabbouleh",
+   "Shish tawook",
+   "Mloukhiyeh",
+   "Kibbeh"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 4,
+  "pos": 8,
+  "q": "📸 Tim would leave the group for her. Who is she?",
+  "answers": [
+   "Jennifer Saunders",
+   "Dawn French",
+   "Miriam Margolyes",
+   "Julie Walters"
+  ],
+  "correct": 1,
+  "media": {
+   "type": "image",
+   "src": "images/q4-dawn.jpg",
+   "alt": "Tim's celebrity hall pass"
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 4,
+  "pos": 9,
+  "q": "📸 Which two Wafflers are missing from this Christmas photo?",
+  "answers": [
+   "Boy & Lisa",
+   "Samar & D'arcy",
+   "Zanna & Tim",
+   "Josh & Harriet"
+  ],
+  "correct": 1,
+  "media": {
+   "type": "image",
+   "src": "images/q4-group.jpg",
+   "alt": "Waffle family Christmas card"
+  },
+  "time_limit": 30
+ },
+ {
+  "quiz": 4,
+  "pos": 10,
+  "q": "In which decade was 'All I Want for Christmas Is You' released?",
+  "answers": [
+   "1970s",
+   "1980s",
+   "1990s",
+   "2000s"
+  ],
+  "correct": 2,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 4,
+  "pos": 11,
+  "q": "🎵 Listen! Who sings this Christmas classic?",
+  "answers": [
+   "T. Rex",
+   "Sweet",
+   "Slade",
+   "Wizzard"
+  ],
+  "correct": 2,
+  "media": {
+   "type": "youtube",
+   "id": "PTslBTBl1X8",
+   "start": 0
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 4,
+  "pos": 12,
+  "q": "Josh's hill to die on is…",
+  "answers": [
+   "Socks with sandals are fine",
+   "Incompetence is forgivable, no accountability isn't",
+   "Pineapple belongs on pizza",
+   "Tabs beat spaces"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 1,
+  "q": "What is Harriet's middle name?",
+  "answers": [
+   "Lily",
+   "Lucie",
+   "Lauren",
+   "Louise"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 2,
+  "q": "What does the 'X' in 'Xmas' come from?",
+  "answers": [
+   "The Roman numeral ten",
+   "A Victorian typo",
+   "A kiss",
+   "The Greek letter Chi"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 3,
+  "q": "What is D'arcy's middle name?",
+  "answers": [
+   "Patrick",
+   "Michael",
+   "John",
+   "James"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 4,
+  "q": "🎬 Which Christmas movie is this?",
+  "answers": [
+   "Deck the Halls",
+   "The Family Stone",
+   "Four Christmases",
+   "National Lampoon's Christmas Vacation"
+  ],
+  "correct": 3,
+  "media": {
+   "type": "emoji",
+   "text": "👨‍👩‍👧‍👦 🏠 💡💡💡 ⚡ 🐿️"
+  },
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 5,
+  "q": "Tim's dog day crew: Harriet, Duke, Lola, Bear and…",
+  "answers": [
+   "Dafodil",
+   "Buttons",
+   "Max",
+   "Biscuit"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 6,
+  "q": "Which Christmas song is often said to have been written for Thanksgiving?",
+  "answers": [
+   "White Christmas",
+   "Jingle Bells",
+   "Silent Night",
+   "Deck the Halls"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 7,
+  "q": "On his two form entries, Tim's favourite colour changed from green to…",
+  "answers": [
+   "Blue",
+   "Purple",
+   "Pink",
+   "Gold"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 8,
+  "q": "📸 Josh would leave the group for this man. Who is he?",
+  "answers": [
+   "Aidan Turner",
+   "Richard Madden",
+   "Tom Hughes",
+   "Richard Armitage"
+  ],
+  "correct": 1,
+  "media": {
+   "type": "image",
+   "src": "images/q5-madden.jpg",
+   "alt": "Josh's celebrity hall pass"
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 5,
+  "pos": 9,
+  "q": "Which Waffler is a Leo?",
+  "answers": [
+   "Lisa",
+   "Tim",
+   "Zanna",
+   "Josh"
+  ],
+  "correct": 0,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 10,
+  "q": "In Home Alone 2, which New York hotel does Kevin stay at?",
+  "answers": [
+   "The Waldorf Astoria",
+   "The Plaza",
+   "The Ritz-Carlton",
+   "The Four Seasons"
+  ],
+  "correct": 1,
+  "media": null,
+  "time_limit": null
+ },
+ {
+  "quiz": 5,
+  "pos": 11,
+  "q": "🎵 Listen! Who sings this Christmas song?",
+  "answers": [
+   "The Pretenders",
+   "The Go-Go's",
+   "Blondie",
+   "The Waitresses"
+  ],
+  "correct": 3,
+  "media": {
+   "type": "youtube",
+   "id": "ZYE7UJSA7k0",
+   "start": 0
+  },
+  "time_limit": 25
+ },
+ {
+  "quiz": 5,
+  "pos": 12,
+  "q": "Where did Lisa first introduce herself to Tim?",
+  "answers": [
+   "The Bird",
+   "Connections",
+   "Northbridge Brewing Co",
+   "The Court"
+  ],
+  "correct": 3,
+  "media": null,
+  "time_limit": null
+ }
+]
