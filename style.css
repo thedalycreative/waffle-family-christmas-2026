@@ -210,3 +210,8 @@ button { font-family: inherit; cursor: pointer; }
 #board { max-height: 66vh; overflow: hidden; }
 #board .row { font-size: 3.3vh; padding: 1.1vh 3vw; margin: .8vh 0; }
 #sfxBtn { position: fixed; left: calc(2vw + 150px); bottom: 5vh; z-index: 5; font-size: clamp(13px, 1.2vw, 20px); padding: 8px 16px; }
+.media.picture #mediaImg { transition: transform 1.4s cubic-bezier(.2,.8,.2,1); }
+.media.zoomed { width: min(60vw, 900px); }
+.media.zoomed #mediaImg { width: 100%; height: 100%; object-fit: cover; }
+.media.picture.revealed #mediaImg { transform: none !important; }
+.media.zoomed.revealed #mediaImg { object-fit: contain; }

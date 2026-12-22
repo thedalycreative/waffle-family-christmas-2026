@@ -89,16 +89,20 @@
  {
   "quiz": 1,
   "pos": 7,
-  "q": "Sweet or savoury? Which Waffler was the only one to pick sweet?",
+  "q": "📸 New Waffler alert! Who is this?",
   "answers": [
-   "Samar",
-   "Josh",
-   "Tim",
+   "D'arcy",
+   "Liam",
+   "Pete",
    "Boy"
   ],
   "correct": 2,
-  "media": null,
-  "time_limit": null
+  "media": {
+   "type": "image",
+   "src": "images/q1-pete.jpg",
+   "alt": "Say hi!"
+  },
+  "time_limit": 25
  },
  {
   "quiz": 1,
@@ -135,16 +139,22 @@
  {
   "quiz": 1,
   "pos": 10,
-  "q": "Which plant's bright red leaves make it a Christmas favourite?",
+  "q": "📸 What's this, zoomed right in?",
   "answers": [
-   "Ivy",
-   "Holly",
-   "Poinsettia",
-   "Mistletoe"
+   "Tinsel",
+   "A barber's pole",
+   "A candy cane",
+   "A peppermint rock"
   ],
   "correct": 2,
-  "media": null,
-  "time_limit": null
+  "media": {
+   "type": "image",
+   "src": "images/q1-zoom.jpg",
+   "alt": "Zoomed in",
+   "zoom": 2.6,
+   "origin": "28% 55%"
+  },
+  "time_limit": 25
  },
  {
   "quiz": 1,
@@ -255,30 +265,40 @@
  {
   "quiz": 2,
   "pos": 6,
-  "q": "In 'Jingle Bells', what kind of sleigh is it?",
+  "q": "📸 The gayest thing in the freezer. Which Aussie ice cream is this?",
   "answers": [
-   "A two-horse closed sleigh",
-   "A golden sleigh",
-   "A reindeer sleigh",
-   "A one-horse open sleigh"
+   "Paddle Pop",
+   "Bubble O' Bill",
+   "Splice",
+   "Golden Gaytime"
   ],
   "correct": 3,
-  "media": null,
-  "time_limit": null
+  "media": {
+   "type": "image",
+   "src": "images/q2-gaytime.jpg",
+   "alt": "Bitten",
+   "zoom": 1.6,
+   "origin": "55% 60%"
+  },
+  "time_limit": 25
  },
  {
   "quiz": 2,
   "pos": 7,
-  "q": "What does Boy want on his waffle?",
+  "q": "📸 That's Boy… but whose dog is he cuddling?",
   "answers": [
-   "Ice cream",
-   "Maple syrup",
-   "Bacon",
-   "Nutella"
+   "Josh & Pete's",
+   "Tim & D'arcy's",
+   "Samar & Zanna's",
+   "Boy & Lisa's"
   ],
   "correct": 2,
-  "media": null,
-  "time_limit": null
+  "media": {
+   "type": "image",
+   "src": "images/q2-buttons.jpg",
+   "alt": "Buttons!"
+  },
+  "time_limit": 25
  },
  {
   "quiz": 2,
@@ -435,16 +455,20 @@
  {
   "quiz": 3,
   "pos": 6,
-  "q": "Which country sends London's Trafalgar Square a Christmas tree every year?",
+  "q": "📸 Which Christmas movie is this scene from?",
   "answers": [
-   "Norway",
-   "Sweden",
-   "Canada",
-   "Germany"
+   "Love Actually",
+   "The Holiday",
+   "Last Christmas",
+   "Notting Hill"
   ],
   "correct": 0,
-  "media": null,
-  "time_limit": null
+  "media": {
+   "type": "image",
+   "src": "images/q3-loveactually.jpg",
+   "alt": "To me, you are perfect"
+  },
+  "time_limit": 25
  },
  {
   "quiz": 3,
@@ -600,7 +624,7 @@
  {
   "quiz": 4,
   "pos": 5,
-  "q": "Liam won Best Actor at the Nordic International Film Festival for which film?",
+  "q": "📸 Liam won Best Actor at a Nordic film festival for this role. Which film is it?",
   "answers": [
    "Wolf Creek",
    "Hounds of Love",
@@ -608,8 +632,12 @@
    "Council"
   ],
   "correct": 2,
-  "media": null,
-  "time_limit": null
+  "media": {
+   "type": "image",
+   "src": "images/q4-liam.jpg",
+   "alt": "Award-winning Liam"
+  },
+  "time_limit": 25
  },
  {
   "quiz": 4,
@@ -678,16 +706,20 @@
  {
   "quiz": 4,
   "pos": 10,
-  "q": "In which decade was 'All I Want for Christmas Is You' released?",
+  "q": "📸 What's this Aussie Christmas slice called?",
   "answers": [
-   "1970s",
-   "1980s",
-   "1990s",
-   "2000s"
+   "Chocolate Crackles",
+   "Rocky Road",
+   "White Christmas",
+   "Hedgehog"
   ],
   "correct": 2,
-  "media": null,
-  "time_limit": null
+  "media": {
+   "type": "image",
+   "src": "images/q4-whitexmas.jpg",
+   "alt": "Christmas slice"
+  },
+  "time_limit": 25
  },
  {
   "quiz": 4,
@@ -811,16 +843,20 @@
  {
   "quiz": 5,
   "pos": 7,
-  "q": "On his two form entries, Tim's favourite colour changed from green to…",
+  "q": "📸 Where was this Waffle photo taken?",
   "answers": [
-   "Blue",
-   "Purple",
-   "Pink",
-   "Gold"
+   "Josh & Pete's place",
+   "Lisa's parents' place",
+   "Harriet's place",
+   "Tim's mum's place"
   ],
   "correct": 1,
-  "media": null,
-  "time_limit": null
+  "media": {
+   "type": "image",
+   "src": "images/q5-where.jpg",
+   "alt": "Waffle selfie"
+  },
+  "time_limit": 25
  },
  {
   "quiz": 5,

@@ -199,7 +199,7 @@
   function startMedia(m) {
     stopMedia();
     const box = $("media");
-    box.classList.remove("hidden", "revealed", "audio", "picture", "emoji");
+    box.classList.remove("hidden", "revealed", "audio", "picture", "emoji", "zoomed");
     $("mediaImg").hidden = true; $("mediaImg").removeAttribute("src"); $("mediaEmoji").hidden = true;
     $("question").classList.add("has-media");
     if (m.type === "audio") {
@@ -211,6 +211,8 @@
       box.classList.add("picture");
       const img = $("mediaImg");
       img.onerror = () => { img.hidden = true; $("mediaEmoji").hidden = false; $("mediaEmoji").textContent = "📷 " + (m.alt || "Photo"); };
+      img.style.transform = m.zoom ? `scale(${m.zoom})` : ""; img.style.transformOrigin = m.origin || "50% 50%";
+      if (m.zoom) box.classList.add("zoomed");
       img.src = m.src; img.alt = m.alt || ""; img.hidden = false;
     } else if (m.type === "emoji") {
       box.classList.add("emoji");

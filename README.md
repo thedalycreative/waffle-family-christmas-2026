@@ -34,17 +34,8 @@ If Supabase can't be reached, the TV uses `questions-backup.json`. `questions_sr
 
 ## Photos
 
-| File | Question |
-|---|---|
-| `images/q1-diva.jpg` | Very Easy · Who is this Christmas diva? |
-| `images/q2-elf.jpg` | Easy · Which Christmas movie is this from? |
-| `images/q2-crooner.jpg` | Easy · Who is this Christmas crooner? |
-| `images/q3-grinch.jpg` | Medium · Who's under all that green fur? |
-| `images/q3-delta.jpg` | Medium · Tim's "very super incredibly underrated" star |
-| `images/q4-dawn.jpg` | Hard · Tim's celebrity hall pass |
-| `images/q4-group.jpg` | Hard · Which of these Wafflers is missing? (Samar) |
-| `images/q5-madden.jpg` | Extra Hard · Josh's celebrity hall pass |
-
+16 photo questions use the files in `images/` (q1-… = Very Easy through q5-… = Extra Hard).
+A photo can start zoomed in and zoom out on the reveal: add `"zoom": 2.6, "origin": "28% 55%"` to its `media`.
 If a photo is missing, the TV shows a 📷 placeholder instead.
 
 ## How it works

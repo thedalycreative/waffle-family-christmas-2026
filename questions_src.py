@@ -6,7 +6,7 @@ import json, random
 W, X = "waffler", "christmas"
 yt = lambda i, s=0: {"type": "youtube", "id": i, "start": s}
 emoji = lambda e: {"type": "emoji", "text": e}
-photo = lambda f, alt: {"type": "image", "src": f"images/{f}", "alt": alt}
+photo = lambda f, alt, **kw: {"type": "image", "src": f"images/{f}", "alt": alt, **kw}
 
 QUIZZES = [
  # 1 Very Easy (warm-up)
@@ -17,10 +17,10 @@ QUIZZES = [
   (X, "🎬 Which Christmas song is this?", "Frosty the Snowman", ["Let It Snow", "Winter Wonderland", "Jingle Bells"], emoji("☃️ 🎩 ✨"), None),
   (W, "What is Zanna's drag name?", "Gayleen Lands", ["Victoria Parks", "Charlamaine Monroe", "Mike Hunt"], None, None),
   (X, "On the second day of Christmas, my true love gave to me…", "Two turtle doves", ["Two French hens", "Two calling birds", "Two gold rings"], None, None),
-  (W, "Sweet or savoury? Which Waffler was the only one to pick sweet?", "Tim", ["Josh", "Boy", "Samar"], None, None),
+  (W, "📸 New Waffler alert! Who is this?", "Pete", ["Liam", "Boy", "D'arcy"], photo("q1-pete.jpg", "Say hi!"), 25),
   (X, "📸 Who is this Christmas diva?", "Mariah Carey", ["Kylie Minogue", "Celine Dion", "Whitney Houston"], photo("q1-diva.jpg", "The queen of Christmas"), 25),
   (W, "Which player is a parent… of three?", "Liam", ["Josh", "Lisa", "D'arcy"], None, None),
-  (X, "Which plant's bright red leaves make it a Christmas favourite?", "Poinsettia", ["Holly", "Mistletoe", "Ivy"], None, None),
+  (X, "📸 What's this, zoomed right in?", "A candy cane", ["A barber's pole", "A peppermint rock", "Tinsel"], photo("q1-zoom.jpg", "Zoomed in", zoom=2.6, origin="28% 55%"), 25),
   (X, "🎵 Listen! What's this Christmas song called?", "Feliz Navidad", ["Jingle Bells", "Silent Night", "Let It Snow"], yt("N8NcQzMQN_U", 0), 25),
   (W, "What's Harriet's karaoke song?", "It's My Life", ["Livin' on a Prayer", "Since U Been Gone", "Mr. Brightside"], None, None),
  ],
@@ -31,8 +31,8 @@ QUIZZES = [
   (W, "Whose drag name is Mike Hunt?", "Lisa", ["Boy", "Josh", "D'arcy"], None, None),
   (X, "📸 Which Christmas movie is this from?", "Elf", ["The Santa Clause", "Jingle All the Way", "Fred Claus"], photo("q2-elf.jpg", "SANTA! I know him!"), 25),
   (W, "What's Tim's favourite movie?", "Moulin Rouge", ["Mamma Mia", "The Greatest Showman", "Love Actually"], None, None),
-  (X, "In 'Jingle Bells', what kind of sleigh is it?", "A one-horse open sleigh", ["A two-horse closed sleigh", "A reindeer sleigh", "A golden sleigh"], None, None),
-  (W, "What does Boy want on his waffle?", "Bacon", ["Nutella", "Maple syrup", "Ice cream"], None, None),
+  (X, "📸 The gayest thing in the freezer. Which Aussie ice cream is this?", "Golden Gaytime", ["Paddle Pop", "Splice", "Bubble O' Bill"], photo("q2-gaytime.jpg", "Bitten", zoom=1.6, origin="55% 60%"), 25),
+  (W, "📸 That's Boy… but whose dog is he cuddling?", "Samar & Zanna's", ["Boy & Lisa's", "Tim & D'arcy's", "Josh & Pete's"], photo("q2-buttons.jpg", "Buttons!"), 25),
   (X, "📸 Who is this Christmas crooner?", "Michael Bublé", ["Harry Connick Jr.", "Josh Groban", "Bing Crosby"], photo("q2-crooner.jpg", "Every December, he thaws out"), 25),
   (W, "Who was the voice of our Quiz Room trivia night?", "Liam", ["Tim", "Pete", "Boy"], None, None),
   (X, "What's the big Christmas Eve carols concert in Melbourne called?", "Carols by Candlelight", ["Carols in the Domain", "Christmas in the Park", "Carols on the Yarra"], None, None),
@@ -46,7 +46,7 @@ QUIZZES = [
   (W, "Whose drag name is The Lesbanese?", "Samar", ["Zanna", "Harriet", "Lisa"], None, None),
   (X, "📸 Who's under all that green fur?", "Jim Carrey", ["Steve Carell", "Will Ferrell", "Robin Williams"], photo("q3-grinch.jpg", "You're a mean one…"), 25),
   (W, "Which Waffler's go-to drink is a 'Skinny Bitch' (vodka soda)?", "Josh", ["Lisa", "Zanna", "D'arcy"], None, None),
-  (X, "Which country sends London's Trafalgar Square a Christmas tree every year?", "Norway", ["Sweden", "Canada", "Germany"], None, None),
+  (X, "📸 Which Christmas movie is this scene from?", "Love Actually", ["The Holiday", "Last Christmas", "Notting Hill"], photo("q3-loveactually.jpg", "To me, you are perfect"), 25),
   (W, "What is Lisa's hill to die on?", "Vesuvius", ["Kings Park", "Bluff Knoll", "Mount Kosciuszko"], None, None),
   (X, "📸 Tim swears she's 'very super incredibly underrated'. Who is she?", "Delta Goodrem", ["Kylie Minogue", "Missy Higgins", "Natalie Imbruglia"], photo("q3-delta.jpg", "Tim's hill to die on"), 25),
   (W, "Which celebrity would Samar leave the group for?", "Michelle Pfeiffer", ["Nicole Kidman", "Cate Blanchett", "Julia Roberts"], None, None),
@@ -60,12 +60,12 @@ QUIZZES = [
   (X, "Including Marley, how many ghosts visit Scrooge in A Christmas Carol?", "Four", ["Three", "Five", "Two"], None, None),
   (W, "Josh's very first interaction with Zanna involved…", "Throwing eggs at people", ["A karaoke duet", "Sharing an Uber", "A Bunnings sausage sizzle"], None, None),
   (X, "🎬 Which Christmas movie is this?", "The Polar Express", ["Arthur Christmas", "The Santa Clause", "Klaus"], emoji("🚂 🔔 ❄️ 🎫"), None),
-  (W, "Liam won Best Actor at the Nordic International Film Festival for which film?", "Greenfield", ["Council", "Hounds of Love", "Wolf Creek"], None, None),
+  (W, "📸 Liam won Best Actor at a Nordic film festival for this role. Which film is it?", "Greenfield", ["Council", "Hounds of Love", "Wolf Creek"], photo("q4-liam.jpg", "Award-winning Liam"), 25),
   (X, "In Iceland, how many mischievous Yule Lads visit before Christmas?", "13", ["7", "9", "12"], None, None),
   (W, "What's Samar's favourite dish?", "Mloukhiyeh", ["Kibbeh", "Tabbouleh", "Shish tawook"], None, None),
   (X, "📸 Tim would leave the group for her. Who is she?", "Dawn French", ["Jennifer Saunders", "Miriam Margolyes", "Julie Walters"], photo("q4-dawn.jpg", "Tim's celebrity hall pass"), 25),
   (W, "📸 Which of these Wafflers is missing from this Christmas photo?", "Samar", ["Zanna", "Harriet", "Lisa"], photo("q4-group.jpg", "Waffle family Christmas card"), 30),
-  (X, "In which decade was 'All I Want for Christmas Is You' released?", "1990s", ["1980s", "2000s", "1970s"], None, None),
+  (X, "📸 What's this Aussie Christmas slice called?", "White Christmas", ["Rocky Road", "Hedgehog", "Chocolate Crackles"], photo("q4-whitexmas.jpg", "Christmas slice"), 25),
   (X, "🎵 Listen! Who sings this Christmas classic?", "Slade", ["Wizzard", "T. Rex", "Sweet"], yt("PTslBTBl1X8", 0), 25),
   (W, "Josh's hill to die on is…", "Incompetence is forgivable, no accountability isn't", ["Pineapple belongs on pizza", "Socks with sandals are fine", "Tabs beat spaces"], None, None),
  ],
@@ -77,7 +77,7 @@ QUIZZES = [
   (X, "🎬 Which Christmas movie is this?", "National Lampoon's Christmas Vacation", ["The Family Stone", "Deck the Halls", "Four Christmases"], emoji("👨‍👩‍👧‍👦 🏠 💡💡💡 ⚡ 🐿️"), None),
   (W, "Tim's dog day crew: Harriet, Duke, Lola, Bear and…", "Dafodil", ["Buttons", "Biscuit", "Max"], None, None),
   (X, "Which Christmas song is often said to have been written for Thanksgiving?", "Jingle Bells", ["Silent Night", "White Christmas", "Deck the Halls"], None, None),
-  (W, "On his two form entries, Tim's favourite colour changed from green to…", "Purple", ["Pink", "Blue", "Gold"], None, None),
+  (W, "📸 Where was this Waffle photo taken?", "Lisa's parents' place", ["Harriet's place", "Josh & Pete's place", "Tim's mum's place"], photo("q5-where.jpg", "Waffle selfie"), 25),
   (X, "📸 Josh would leave the group for this man. Who is he?", "Richard Madden", ["Richard Armitage", "Tom Hughes", "Aidan Turner"], photo("q5-madden.jpg", "Josh's celebrity hall pass"), 25),
   (W, "What did Liam once unwrap for Christmas?", "A Fleshlight", ["A Furby", "A ThighMaster", "A Snuggie"], None, None),
   (X, "In Home Alone 2, which New York hotel does Kevin stay at?", "The Plaza", ["The Waldorf Astoria", "The Ritz-Carlton", "The Four Seasons"], None, None),
