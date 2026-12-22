@@ -121,12 +121,12 @@
  {
   "quiz": 1,
   "pos": 9,
-  "q": "Which Waffler was born in Germany?",
+  "q": "Which player is a parent… of three?",
   "answers": [
-   "Samar",
-   "Boy",
    "Josh",
-   "Harriet"
+   "Liam",
+   "Lisa",
+   "D'arcy"
   ],
   "correct": 1,
   "media": null,
@@ -301,12 +301,12 @@
  {
   "quiz": 2,
   "pos": 9,
-  "q": "What's the name of Samar's puppy?",
+  "q": "Who was the voice of our Quiz Room trivia night?",
   "answers": [
-   "Duke",
-   "Bear",
-   "Buttons",
-   "Lola"
+   "Tim",
+   "Pete",
+   "Liam",
+   "Boy"
   ],
   "correct": 2,
   "media": null,
@@ -600,12 +600,12 @@
  {
   "quiz": 4,
   "pos": 5,
-  "q": "Where was Tim born?",
+  "q": "Liam won Best Actor at the Nordic International Film Festival for which film?",
   "answers": [
-   "Mandurah",
-   "Subiaco",
-   "Attadale",
-   "Fremantle"
+   "Wolf Creek",
+   "Hounds of Love",
+   "Greenfield",
+   "Council"
   ],
   "correct": 2,
   "media": null,
@@ -660,12 +660,12 @@
  {
   "quiz": 4,
   "pos": 9,
-  "q": "📸 Which three Wafflers are missing from this Christmas photo?",
+  "q": "📸 Which of these Wafflers is missing from this Christmas photo?",
   "answers": [
-   "Boy, Lisa & Pete",
-   "Samar, D'arcy & Pete",
-   "Zanna, Tim & D'arcy",
-   "Josh, Harriet & Boy"
+   "Harriet",
+   "Samar",
+   "Lisa",
+   "Zanna"
   ],
   "correct": 1,
   "media": {
@@ -843,12 +843,12 @@
  {
   "quiz": 5,
   "pos": 9,
-  "q": "Which Waffler is a Leo?",
+  "q": "What did Liam once unwrap for Christmas?",
   "answers": [
-   "Lisa",
-   "Tim",
-   "Zanna",
-   "Josh"
+   "A Fleshlight",
+   "A Furby",
+   "A ThighMaster",
+   "A Snuggie"
   ],
   "correct": 0,
   "media": null,

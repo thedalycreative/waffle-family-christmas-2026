@@ -42,7 +42,7 @@ If Supabase can't be reached, the TV uses `questions-backup.json`. `questions_sr
 | `images/q3-grinch.jpg` | Medium · Who's under all that green fur? |
 | `images/q3-delta.jpg` | Medium · Tim's "very super incredibly underrated" star |
 | `images/q4-dawn.jpg` | Hard · Tim's celebrity hall pass |
-| `images/q4-group.jpg` | Hard · Which three Wafflers are missing? (Samar, D'arcy & Pete) |
+| `images/q4-group.jpg` | Hard · Which of these Wafflers is missing? (Samar) |
 | `images/q5-madden.jpg` | Extra Hard · Josh's celebrity hall pass |
 
 If a photo is missing, the TV shows a 📷 placeholder instead.
