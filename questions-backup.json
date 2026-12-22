@@ -2,12 +2,12 @@
  {
   "quiz": 1,
   "pos": 1,
-  "q": "Who is Tim's partner?",
+  "q": "What's Josh's nickname?",
   "answers": [
-   "Boy",
-   "Samar",
-   "Josh",
-   "D'arcy"
+   "Jazza",
+   "J-Dog",
+   "Joshy",
+   "Eggy"
   ],
   "correct": 3,
   "media": null,
@@ -16,12 +16,12 @@
  {
   "quiz": 1,
   "pos": 2,
-  "q": "What colour is Santa's suit?",
+  "q": "Which Christmas movie has the line 'Keep the change, ya filthy animal'?",
   "answers": [
-   "Red",
-   "Purple",
-   "Blue",
-   "Green"
+   "Home Alone",
+   "Jingle All the Way",
+   "The Grinch",
+   "Elf"
   ],
   "correct": 0,
   "media": null,
@@ -30,12 +30,12 @@
  {
   "quiz": 1,
   "pos": 3,
-  "q": "What's our group chat called?",
+  "q": "Which Waffler wants spicy fried chicken on their waffle?",
   "answers": [
-   "Anytime Waffle",
-   "Waffle House",
-   "Brunch Club",
-   "Waffle On"
+   "Lisa",
+   "Josh",
+   "Samar",
+   "D'arcy"
   ],
   "correct": 0,
   "media": null,
@@ -61,12 +61,12 @@
  {
   "quiz": 1,
   "pos": 5,
-  "q": "Who is Lisa's partner?",
+  "q": "What is Zanna's drag name?",
   "answers": [
-   "Tim",
-   "D'arcy",
-   "Josh",
-   "Boy"
+   "Charlamaine Monroe",
+   "Mike Hunt",
+   "Victoria Parks",
+   "Gayleen Lands"
   ],
   "correct": 3,
   "media": null,
@@ -75,12 +75,12 @@
  {
   "quiz": 1,
   "pos": 6,
-  "q": "What usually goes on the very top of a Christmas tree?",
+  "q": "On the second day of Christmas, my true love gave to me…",
   "answers": [
-   "A stocking",
-   "A bauble",
-   "A star",
-   "A candy cane"
+   "Two calling birds",
+   "Two French hens",
+   "Two turtle doves",
+   "Two gold rings"
   ],
   "correct": 2,
   "media": null,
@@ -89,12 +89,12 @@
  {
   "quiz": 1,
   "pos": 7,
-  "q": "Which two are just trivia teammates, NOT a couple?",
+  "q": "Sweet or savoury? Which Waffler was the only one to pick sweet?",
   "answers": [
-   "Tim & D'arcy",
-   "Zanna & Samar",
-   "Josh & Harriet",
-   "Boy & Lisa"
+   "Samar",
+   "Josh",
+   "Tim",
+   "Boy"
   ],
   "correct": 2,
   "media": null,
@@ -135,12 +135,12 @@
  {
   "quiz": 1,
   "pos": 10,
-  "q": "Who tries to steal Christmas from Whoville?",
+  "q": "Which plant's bright red leaves make it a Christmas favourite?",
   "answers": [
-   "Jack Frost",
-   "Scrooge",
-   "The Grinch",
-   "Krampus"
+   "Ivy",
+   "Holly",
+   "Poinsettia",
+   "Mistletoe"
   ],
   "correct": 2,
   "media": null,
@@ -167,12 +167,12 @@
  {
   "quiz": 1,
   "pos": 12,
-  "q": "Cats or dogs? Every Waffler who answered picked…",
+  "q": "What's Harriet's karaoke song?",
   "answers": [
-   "Neither",
-   "Cats",
-   "Dogs",
-   "Both"
+   "Mr. Brightside",
+   "Livin' on a Prayer",
+   "It's My Life",
+   "Since U Been Gone"
   ],
   "correct": 2,
   "media": null,

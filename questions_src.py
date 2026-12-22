@@ -9,20 +9,20 @@ emoji = lambda e: {"type": "emoji", "text": e}
 photo = lambda f, alt: {"type": "image", "src": f"images/{f}", "alt": alt}
 
 QUIZZES = [
- # 1 Very Easy
+ # 1 Very Easy (warm-up)
  [
-  (W, "Who is Tim's partner?", "D'arcy", ["Josh", "Boy", "Samar"], None, None),
-  (X, "What colour is Santa's suit?", "Red", ["Green", "Blue", "Purple"], None, None),
-  (W, "What's our group chat called?", "Anytime Waffle", ["Waffle House", "Brunch Club", "Waffle On"], None, None),
+  (W, "What's Josh's nickname?", "Eggy", ["Joshy", "Jazza", "J-Dog"], None, None),
+  (X, "Which Christmas movie has the line 'Keep the change, ya filthy animal'?", "Home Alone", ["Elf", "The Grinch", "Jingle All the Way"], None, None),
+  (W, "Which Waffler wants spicy fried chicken on their waffle?", "Lisa", ["Josh", "Samar", "D'arcy"], None, None),
   (X, "🎬 Which Christmas song is this?", "Frosty the Snowman", ["Let It Snow", "Winter Wonderland", "Jingle Bells"], emoji("☃️ 🎩 ✨"), None),
-  (W, "Who is Lisa's partner?", "Boy", ["Josh", "Tim", "D'arcy"], None, None),
-  (X, "What usually goes on the very top of a Christmas tree?", "A star", ["A bauble", "A stocking", "A candy cane"], None, None),
-  (W, "Which two are just trivia teammates, NOT a couple?", "Josh & Harriet", ["Zanna & Samar", "Boy & Lisa", "Tim & D'arcy"], None, None),
+  (W, "What is Zanna's drag name?", "Gayleen Lands", ["Victoria Parks", "Charlamaine Monroe", "Mike Hunt"], None, None),
+  (X, "On the second day of Christmas, my true love gave to me…", "Two turtle doves", ["Two French hens", "Two calling birds", "Two gold rings"], None, None),
+  (W, "Sweet or savoury? Which Waffler was the only one to pick sweet?", "Tim", ["Josh", "Boy", "Samar"], None, None),
   (X, "📸 Who is this Christmas diva?", "Mariah Carey", ["Kylie Minogue", "Celine Dion", "Whitney Houston"], photo("q1-diva.jpg", "The queen of Christmas"), 25),
   (W, "Which Waffler was born in Germany?", "Boy", ["Samar", "Josh", "Harriet"], None, None),
-  (X, "Who tries to steal Christmas from Whoville?", "The Grinch", ["Scrooge", "Krampus", "Jack Frost"], None, None),
+  (X, "Which plant's bright red leaves make it a Christmas favourite?", "Poinsettia", ["Holly", "Mistletoe", "Ivy"], None, None),
   (X, "🎵 Listen! What's this Christmas song called?", "Feliz Navidad", ["Jingle Bells", "Silent Night", "Let It Snow"], yt("N8NcQzMQN_U", 0), 25),
-  (W, "Cats or dogs? Every Waffler who answered picked…", "Dogs", ["Cats", "Both", "Neither"], None, None),
+  (W, "What's Harriet's karaoke song?", "It's My Life", ["Livin' on a Prayer", "Since U Been Gone", "Mr. Brightside"], None, None),
  ],
  # 2 Easy
  [
