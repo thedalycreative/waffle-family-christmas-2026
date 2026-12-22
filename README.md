@@ -14,6 +14,12 @@ A Kahoot-style Christmas quiz for the TV, made for the Anytime Waffle crew. The 
 
 TV remote / keyboard: the main button is always focused, so **Enter** moves the game along.
 
+## Sound
+
+- Quiet public-domain carols play in the lobby and on podiums only; none during questions.
+- Game-show sound effects are made live in the browser (no audio files): a jingle when someone joins, a fanfare when a question starts, a pop for each answer, ticking for the last 10 seconds, a buzzer when time's up, a chime (or a sad trombone if nobody got it) on the reveal, a drumroll for scores and a fanfare on the podium.
+- Toggle them with **🎵 Music on** and **🔔 Sound effects on** (bottom left). Volumes are in `config.js`.
+
 ## The questions
 
 Each quiz has 6 Waffler questions (from the group's form) and 6 Christmas questions, including:
@@ -36,7 +42,7 @@ If Supabase can't be reached, the TV uses `questions-backup.json`. `questions_sr
 | `images/q3-grinch.jpg` | Medium · Who's under all that green fur? |
 | `images/q3-delta.jpg` | Medium · Tim's "very super incredibly underrated" star |
 | `images/q4-dawn.jpg` | Hard · Tim's celebrity hall pass |
-| `images/q4-group.jpg` | Hard · Which two Wafflers are missing? |
+| `images/q4-group.jpg` | Hard · Which three Wafflers are missing? (Samar, D'arcy & Pete) |
 | `images/q5-madden.jpg` | Extra Hard · Josh's celebrity hall pass |
 
 If a photo is missing, the TV shows a 📷 placeholder instead.

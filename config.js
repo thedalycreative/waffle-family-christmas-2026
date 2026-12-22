@@ -14,7 +14,8 @@ window.QUIZ_CONFIG = {
   autoScoresSeconds: 6,   // leaderboard -> next question
   autoPodiumSeconds: 20,  // podium -> next question
   // Background music: public-domain carols by US military bands (see CREDITS.md).
-  musicVolume: 0.45,
+  musicVolume: 0.3,   // carols: quiet in the lobby and on podiums, off during questions
+  sfxVolume: 0.6,     // game-show sound effects (made in the browser)
   music: ["audio/bg-hark-the-herald.mp3", "audio/bg-fum-fum-fum.mp3", "audio/bg-angels-we-have-heard.mp3"],
 };
 

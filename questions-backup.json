@@ -660,12 +660,12 @@
  {
   "quiz": 4,
   "pos": 9,
-  "q": "📸 Which two Wafflers are missing from this Christmas photo?",
+  "q": "📸 Which three Wafflers are missing from this Christmas photo?",
   "answers": [
-   "Boy & Lisa",
-   "Samar & D'arcy",
-   "Zanna & Tim",
-   "Josh & Harriet"
+   "Boy, Lisa & Pete",
+   "Samar, D'arcy & Pete",
+   "Zanna, Tim & D'arcy",
+   "Josh, Harriet & Boy"
   ],
   "correct": 1,
   "media": {

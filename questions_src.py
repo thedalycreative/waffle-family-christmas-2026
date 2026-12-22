@@ -64,7 +64,7 @@ QUIZZES = [
   (X, "In Iceland, how many mischievous Yule Lads visit before Christmas?", "13", ["7", "9", "12"], None, None),
   (W, "What's Samar's favourite dish?", "Mloukhiyeh", ["Kibbeh", "Tabbouleh", "Shish tawook"], None, None),
   (X, "📸 Tim would leave the group for her. Who is she?", "Dawn French", ["Jennifer Saunders", "Miriam Margolyes", "Julie Walters"], photo("q4-dawn.jpg", "Tim's celebrity hall pass"), 25),
-  (W, "📸 Which two Wafflers are missing from this Christmas photo?", "Samar & D'arcy", ["Josh & Harriet", "Boy & Lisa", "Zanna & Tim"], photo("q4-group.jpg", "Waffle family Christmas card"), 30),
+  (W, "📸 Which three Wafflers are missing from this Christmas photo?", "Samar, D'arcy & Pete", ["Josh, Harriet & Boy", "Boy, Lisa & Pete", "Zanna, Tim & D'arcy"], photo("q4-group.jpg", "Waffle family Christmas card"), 30),
   (X, "In which decade was 'All I Want for Christmas Is You' released?", "1990s", ["1980s", "2000s", "1970s"], None, None),
   (X, "🎵 Listen! Who sings this Christmas classic?", "Slade", ["Wizzard", "T. Rex", "Sweet"], yt("PTslBTBl1X8", 0), 25),
   (W, "Josh's hill to die on is…", "Incompetence is forgivable, no accountability isn't", ["Pineapple belongs on pizza", "Socks with sandals are fine", "Tabs beat spaces"], None, None),
