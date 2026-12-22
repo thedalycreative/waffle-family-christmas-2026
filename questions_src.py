@@ -77,7 +77,7 @@ QUIZZES = [
   (X, "🎬 Which Christmas movie is this?", "National Lampoon's Christmas Vacation", ["The Family Stone", "Deck the Halls", "Four Christmases"], emoji("👨‍👩‍👧‍👦 🏠 💡💡💡 ⚡ 🐿️"), None),
   (W, "Tim's dog day crew: Harriet, Duke, Lola, Bear and…", "Dafodil", ["Buttons", "Biscuit", "Max"], None, None),
   (X, "Which Christmas song is often said to have been written for Thanksgiving?", "Jingle Bells", ["Silent Night", "White Christmas", "Deck the Halls"], None, None),
-  (W, "📸 Where was this Waffle photo taken?", "Lisa's parents' place", ["Harriet's place", "Josh & Pete's place", "Tim's mum's place"], photo("q5-where.jpg", "Waffle selfie"), 25),
+  (W, "📸 Where was this Waffle photo taken?", "Lisa's parents' place", ["Harriet's place", "The zoo", "Tim's mum's place"], photo("q5-where.jpg", "Waffle selfie"), 25),
   (X, "📸 Josh would leave the group for this man. Who is he?", "Richard Madden", ["Richard Armitage", "Tom Hughes", "Aidan Turner"], photo("q5-madden.jpg", "Josh's celebrity hall pass"), 25),
   (W, "What did Liam once unwrap for Christmas?", "A Fleshlight", ["A Furby", "A ThighMaster", "A Snuggie"], None, None),
   (X, "In Home Alone 2, which New York hotel does Kevin stay at?", "The Plaza", ["The Waldorf Astoria", "The Ritz-Carlton", "The Four Seasons"], None, None),
